@@ -9,8 +9,7 @@ define KernelPackage/i2c-an7581
   SUBMENU:=$(OTHER_MENU)
   $(call i2c_defaults,$(I2C_MT7621_MODULES),79)
   TITLE:=Airoha I2C Controller
-  DEPENDS:=+kmod-i2c-core \
-	  @(TARGET_airoha_an7581)
+  DEPENDS:=+kmod-i2c-core @TARGET_airoha
 endef
 
 define KernelPackage/i2c-an7581/description
@@ -20,10 +19,10 @@ endef
 $(eval $(call KernelPackage,i2c-an7581))
 
 
-define KernelPackage/pwm-an7581
+define KernelPackage/pwm-airoha
   SUBMENU:=$(OTHER_MENU)
-  TITLE:=Airoha EN7581 PWM
-  DEPENDS:=@(TARGET_airoha_an7581)
+  TITLE:=Airoha AN7581 and AN7583 PWM
+  DEPENDS:=@TARGET_airoha_an7581||TARGET_airoha_an7583
   KCONFIG:= \
         CONFIG_PWM=y \
         CONFIG_PWM_AIROHA=y \
@@ -33,10 +32,10 @@ define KernelPackage/pwm-an7581
   AUTOLOAD:=$(call AutoProbe,pwm-airoha)
 endef
 
-define KernelPackage/pwm-an7581/description
+define KernelPackage/pwm-airoha/description
  Kernel module to use the PWM channel on Airoha SoC
 endef
 
-$(eval $(call KernelPackage,pwm-an7581))
+$(eval $(call KernelPackage,pwm-airoha))
 
 
