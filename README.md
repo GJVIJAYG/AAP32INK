@@ -53,11 +53,11 @@ Before doing this do confirm your current partition from uboot and kernel logs f
 img_version1=3TN00892IJMK14``` do confirm which one is running using the kernel logs you got from step 1. For now I have been unable to change boot slot if both my slots do not contain stock OS. If both contain stock OS you can run a command ```sh``` to change boot slots from the IPQ5018# prompt\n
 Once you have flashed the ubi now you need to change some env to make your router fallback to IPQ5018# prompt or you will face ```Kernel image authentication failed      BUG: failure at board/qca/arm/common/cmd_bootqca.c:1005/do_boot_signedimg()!``` error as uboot has its hardcoded bootcmd ```bootipq```.\n
 7. These are the env to edit\n
-```setenv bootargs console=ttyMSM0,115200n8 bootversion=u-boot-2016.01_2402_0420 ubi.mtd=rootfs root=mtd:ubi_rootfs rootfstype=squashfs rootwait setenv bootargs console=ttyMSM0,115200n8 bootversion=u-boot-2016.01_2402_0420 ubi.mtd=rootfs root=mtd:ubi_rootfs rootfstype=squashfs rootwait```
+```setenv bootargs console=ttyMSM0,115200n8 bootversion=u-boot-2016.01_2402_0420 ubi.mtd=rootfs root=mtd:ubi_rootfs rootfstype=squashfs rootwait setenv bootargs console=ttyMSM0,115200n8 bootversion=u-boot-2016.01_2402_0420 ubi.mtd=rootfs root=mtd:ubi_rootfs rootfstype=squashfs rootwait``` \n
 
 (Yes this is garbled to make uboot fallback to IPQ prompt) \n
-```setenv bootcmd 'ubi part fs; ubi read 0x44000000 kernel; bootm 0x44000000'```
-```run bootcmd``` is the command that needs to be run from either esp or manually to boot your permanent openwrt.
+```setenv bootcmd 'ubi part fs; ubi read 0x44000000 kernel; bootm 0x44000000'```\n
+```run bootcmd``` is the command that needs to be run from either esp or manually to boot your permanent openwrt.\n
 
 
 
