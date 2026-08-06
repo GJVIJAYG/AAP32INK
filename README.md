@@ -38,7 +38,7 @@ board_update_caldata: Unable to find slot-Id, Default CapIn/CapOut values used
 IPQ5018#
 IPQ5018#
 ```
-3. At this prompt you have to execute these commands </n>
+3. At this prompt you have to execute these commands <\n>
 To boot initram 
 ```
 tftpboot 0x44000000 openwrt-qualcommax-ipq50xx-airtel_aap321nk-initramfs-uImage.itb
