@@ -36,13 +36,11 @@ board_update_caldata: Unable to find slot-Id, Default CapIn/CapOut values used
 IPQ5018#
 IPQ5018#
 ```
-\n
 3. At this prompt you have to execute these commands \n
 To boot initram 
 ```
 tftpboot 0x44000000 openwrt-qualcommax-ipq50xx-airtel_aap321nk-initramfs-uImage.itb
 ```
-\n
 ```bootm 0x44000000```\n
 
 4. After you are in initram to make this permanent follow these steps
@@ -51,7 +49,6 @@ tftpboot 0x44000000 openwrt-qualcommax-ipq50xx-airtel_aap321nk-initramfs-uImage.
 ubidetach -m 18
 ubiformat /dev/mtd18 -y -f /tmp/openwrt-*-factory.ubi
 ```
-\n
 Before doing this do confirm your current partition from uboot and kernel logs for eg if you are using image0 or image1, from uboot when you will type printenv you will see firmware version as ```img_version0=3TN00892JJMI34
 img_version1=3TN00892IJMK14``` do confirm which one is running using the kernel logs you got from step 1. For now I have been unable to change boot slot if both my slots do not contain stock OS. If both contain stock OS you can run a command ```sh``` to change boot slots from the IPQ5018# prompt\n
 Once you have flashed the ubi now you need to change some env to make your router fallback to IPQ5018# prompt or you will face ```Kernel image authentication failed      BUG: failure at board/qca/arm/common/cmd_bootqca.c:1005/do_boot_signedimg()!``` error as uboot has its hardcoded bootcmd ```bootipq```.\n
@@ -59,14 +56,11 @@ Once you have flashed the ubi now you need to change some env to make your route
 ```
 setenv bootargs console=ttyMSM0,115200n8 bootversion=u-boot-2016.01_2402_0420 ubi.mtd=rootfs root=mtd:ubi_rootfs rootfstype=squashfs rootwait setenv bootargs console=ttyMSM0,115200n8 bootversion=u-boot-2016.01_2402_0420 ubi.mtd=rootfs root=mtd:ubi_rootfs rootfstype=squashfs rootwait
 ```
-\n
-
-(Yes this is garbled to make uboot fallback to IPQ prompt) \n
+(Yes this is garbled to make uboot fallback to IPQ prompt) 
 ```
 setenv bootcmd 'ubi part fs; ubi read 0x44000000 kernel; bootm 0x44000000'
 ```
-\n
-```run bootcmd``` is the command that needs to be run from either esp or manually to boot your permanent openwrt.\n
+```run bootcmd``` is the command that needs to be run from either esp or manually to boot your permanent openwrt.
 
 
 
