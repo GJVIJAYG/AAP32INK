@@ -10,7 +10,8 @@ Custom OpenWrt firmware for the **Airtel / Nokia AAP321NK** Wi-Fi 6 router power
 * **Ethernet & LAN/WAN Fixed:** Port mapping and the integrated QCA8337 Gigabit switch are operational for all LAN/WAN ports.
 * **Sysupgrade Resolved:** Fixed MTD partition targets for the non-standard Qualcomm dual-bank layout, enabling seamless `sysupgrade` execution without bricking or write errors.
 
-##📦Flashing Guide
+## 📦Flashing Guide 
+
 1.Short Nand Pin 2 to GND on line ```U-Boot 2016.01 (Feb 28 2025 - 03:36:47 +0000)```. This will start printing kernel logs. \n
 2.Reboot device and short Nand pin 2 to GND again when you see 
 ```
