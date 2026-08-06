@@ -1,4 +1,4 @@
-# OpenWrt for Airtel / Nokia AAP321NK (Qualcomm IPQ5018)
+# OpenWrt for Nokia AAP321NK (Qualcomm IPQ5018)
 
 Custom OpenWrt firmware for the **Airtel / Nokia AAP321NK** Wi-Fi 6 router powered by the Qualcomm IPQ5018 SoC.
 
