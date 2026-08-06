@@ -12,7 +12,8 @@ Custom OpenWrt firmware for the **Airtel / Nokia AAP321NK** Wi-Fi 6 router power
 
 ## 📦Flashing Guide 
 
-1.Short Nand Pin 2 to GND on line ```U-Boot 2016.01 (Feb 28 2025 - 03:36:47 +0000)```. This will start printing kernel logs. \n
+1.Short Nand Pin 2 to GND on line ```U-Boot 2016.01 (Feb 28 2025 - 03:36:47 +0000)```. This will start printing kernel logs.
+
 2.Reboot device and short Nand pin 2 to GND again when you see 
 ```
 Saving Environment to NAND
